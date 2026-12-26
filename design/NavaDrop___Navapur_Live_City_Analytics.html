@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NavaDrop — Navapur Live City Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5760f61381a0246b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunset-amber': '#FF9F43',
+        'sunset-coral': '#FF6B35',
+        'sunset-orange': '#FF5A1F',
+        'soft-cream': '#FFFDF9',
+        'emerald-green': '#10B981',
+        'emerald-deep': '#047857',
+        'emerald-tint': '#ECFDF5',
+        'amber-tint': '#FFF7ED',
+        'deep-charcoal': '#1E1E24',
+        'light-primary': '#AE3200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF5A1F',
+        'light-on-primary-container': '#3A0B00',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#064E3B',
+        'light-tertiary': '#006494',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFDF9',
+        'light-on-background': '#1E1E24',
+        'light-surface': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF5EB',
+        'light-surface-container': '#FFE9E3',
+        'light-surface-container-high': '#FFE2DA',
+        'light-on-surface': '#1E1E24',
+        'light-on-surface-variant': '#5B4038',
+        'light-outline': '#8F7067',
+        'light-outline-variant': '#E4BEB3',
+        'light-inverse-surface': '#1E1E24',
+        'light-inverse-on-surface': '#FFFDF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-sunset-amber to-sunset-coral text-light-on-surface font-body antialiased selection:bg-sunset-orange selection:text-soft-cream">
+
+  <div class="min-h-screen w-full px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. TOP NAVBAR (App Shell Parity) -->
+      <header class="sticky top-4 z-30 rounded-2xl bg-soft-cream px-gutter-lg py-gutter-md shadow-xl flex flex-wrap items-center justify-between gap-gutter-md border border-light-outline-variant">
+        <a href="../navadrop-dashboard/NavaDropApp.html" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange rounded-md">
+          <div class="w-10 h-10 rounded-xl bg-sunset-orange flex items-center justify-center text-light-on-primary shadow-md">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal tracking-tight">NavaDrop</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Navapur ETA AI</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded-xl border border-light-outline-variant">
+          <a href="../navadrop-dashboard/NavaDropApp.html#predictor-dashboard" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Live Predictor</span>
+          </a>
+          <a href="../navadrop-live-map/LiveMapSimulation.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Live Map</span>
+          </a>
+          <a href="#city-analytics" class="px-2.5 py-1.5 rounded-md bg-soft-cream text-deep-charcoal shadow-sm font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">City Analytics</span>
+          </a>
+          <a href="../navadrop-order-history/SmartDispatchHistory.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Order History</span>
+          </a>
+          <a href="../navadrop-batch-export/BatchCSVPredictor.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Batch CSV</span>
+          </a>
+          <a href="../navadrop-ai-architecture/AIModelArchitecture.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">How AI Works</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-amber-tint border border-light-outline-variant text-light-primary">
+            <span class="material-symbols-outlined text-label-lg text-sunset-orange" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">IITG AI Confluence 2026</span>
+          </span>
+
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal">
+            <span class="w-6 h-6 rounded-full bg-emerald-green text-light-on-primary flex items-center justify-center font-label text-label-sm" aria-hidden="true">A</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Demo Login (Abhilesh)</span>
+          </div>
+
+          <button id="export-csv-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded-md bg-deep-charcoal text-soft-cream hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. HEADER & TOP KPI STRIP -->
+      <section id="city-analytics" class="rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-emerald-tint border border-emerald-green text-emerald-deep w-fit">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Citywide Telemetry • Navapur</span>
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-charcoal">
+              Navapur Live City Analytics
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              Real-time zone congestion, kitchen prep bottlenecks, and predicted-vs-actual ETA calibration across Navapur.
+            </p>
+          </div>
+
+          <!-- Time Window Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-1.5 rounded-xl border border-light-outline-variant" role="group" aria-label="Analytics Window">
+            <button type="button" data-window="live" class="win-btn px-3.5 py-2 rounded-md bg-deep-charcoal text-soft-cream font-label text-label-md cursor-pointer">Live Now</button>
+            <button type="button" data-window="lunch" class="win-btn px-3.5 py-2 rounded-md text-light-on-surface-variant hover:bg-soft-cream font-label text-label-md cursor-pointer">Lunch Rush</button>
+            <button type="button" data-window="day" class="win-btn px-3.5 py-2 rounded-md text-light-on-surface-variant hover:bg-soft-cream font-label text-label-md cursor-pointer">24h Summary</button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Active Orders</span>
+              <span class="material-symbols-outlined text-title-lg text-sunset-orange" aria-hidden="true">shopping_bag</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-orders" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal tabular-nums">148</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-amber-tint text-light-primary tabular-nums">+12% vs avg</span>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Average City ETA</span>
+              <span class="material-symbols-outlined text-title-lg text-deep-charcoal" aria-hidden="true">schedule</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-eta" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal tabular-nums">27.4 min</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-emerald-tint text-emerald-deep tabular-nums">-1.8 min</span>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-emerald-tint border border-emerald-green p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-emerald-deep">On-Time Rate</span>
+              <span class="material-symbols-outlined text-title-lg text-emerald-deep" aria-hidden="true">verified</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-ontime" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-emerald-deep tabular-nums">92.4%</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-soft-cream text-emerald-deep">Target 90%</span>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-deep-charcoal text-soft-cream p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-sunset-amber">Peak Hour Delay</span>
+              <span class="material-symbols-outlined text-title-lg text-sunset-amber" aria-hidden="true">trending_up</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-delay" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-soft-cream tabular-nums">+4.6 min</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline-variant tabular-nums">1:00–2:30 PM</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. NAVAPUR ZONE DELAY HEATMAP + RESTAURANT PREP BOTTLENECK CHART -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Left 7 Cols: Navapur Zone Delay Heatmap -->
+        <article class="lg:col-span-7 rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-md h-full">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-charcoal">Navapur Zone Delay Heatmap</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Average delivery minutes and live traffic pressure across core zones.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal">4 Zones Active</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- Old Navapur -->
+            <div class="rounded-xl bg-emerald-tint border border-emerald-green p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">Old Navapur</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-soft-cream text-emerald-deep">Traffic: Low</span>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal tabular-nums">24 min</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-deep">Alleyway shortcuts</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 pt-gutter-xs" aria-label="Hourly heat intensity">
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-amber"></div>
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+              </div>
+            </div>
+
+            <!-- Tech Park -->
+            <div class="rounded-xl bg-amber-tint border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">Tech Park</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-soft-cream text-light-primary">Traffic: Moderate</span>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal tabular-nums">29 min</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">+3.2 min gate wait</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 pt-gutter-xs" aria-label="Hourly heat intensity">
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-amber"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-orange"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-amber"></div>
+              </div>
+            </div>
+
+            <!-- Station Road -->
+            <div class="rounded-xl bg-light-surface-container border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">Station Road</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-deep-charcoal text-soft-cream">Traffic: Heavy</span>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal tabular-nums">34 min</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">+6.8 min signal jam</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 pt-gutter-xs" aria-label="Hourly heat intensity">
+                <div class="h-2.5 rounded-sm bg-sunset-amber"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-orange"></div>
+                <div class="h-2.5 rounded-sm bg-light-primary"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-orange"></div>
+              </div>
+            </div>
+
+            <!-- University Area -->
+            <div class="rounded-xl bg-emerald-tint border border-emerald-green p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">University Area</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-soft-cream text-emerald-deep">Traffic: Low</span>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal tabular-nums">23 min</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-deep">Fast EV loop</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 pt-gutter-xs" aria-label="Hourly heat intensity">
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+                <div class="h-2.5 rounded-sm bg-emerald-green"></div>
+                <div class="h-2.5 rounded-sm bg-sunset-amber"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 5 Cols: Restaurant Prep Bottleneck Chart -->
+        <article class="lg:col-span-5 rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-charcoal">Restaurant Prep Bottleneck Chart</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Top 5 Navapur kitchens by average prep wait time.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">1. Royal Biryani House</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">18.5 min</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-sunset-orange" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">2. Navapur Spice Kitchen</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">16.2 min</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-sunset-amber" style="width: 81%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">3. Cafe &amp; Fast Food Hub</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">13.8 min</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-deep-charcoal" style="width: 69%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">4. Tandoor Express</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">12.4 min</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-green" style="width: 62%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">5. Campus Bowl Co.</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">10.9 min</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-deep" style="width: 54%;"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. PREDICTED VS ACTUAL ETA COMPARISON LINE CHART -->
+      <section class="rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal">Predicted vs Actual ETA</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Hourly model calibration comparing NavaDrop predictions against completed doorstep arrivals.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-deep-charcoal">
+              <span class="w-3 h-3 rounded-full bg-sunset-orange inline-block"></span>
+              <span>Predicted ETA</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-deep-charcoal">
+              <span class="w-3 h-3 rounded-full bg-deep-charcoal inline-block"></span>
+              <span>Actual ETA</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-emerald-tint border border-emerald-green text-emerald-deep">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">MAE: 2.1 min</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md overflow-hidden">
+          <svg viewBox="0 0 960 280" class="w-full h-auto" role="img" aria-label="Line chart comparing Predicted ETA and Actual ETA across the day with MAE 2.1 minutes">
+            <!-- Horizontal Grid Lines -->
+            <line x1="60" y1="40" x2="920" y2="40" stroke="#E4BEB3" stroke-dasharray="4 4"></line>
+            <line x1="60" y1="100" x2="920" y2="100" stroke="#E4BEB3" stroke-dasharray="4 4"></line>
+            <line x1="60" y1="160" x2="920" y2="160" stroke="#E4BEB3" stroke-dasharray="4 4"></line>
+            <line x1="60" y1="220" x2="920" y2="220" stroke="#E4BEB3"></line>
+
+            <!-- Y-Axis Labels -->
+            <text x="45" y="44" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">40m</text>
+            <text x="45" y="104" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">30m</text>
+            <text x="45" y="164" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">20m</text>
+            <text x="45" y="224" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">10m</text>
+
+            <!-- X-Axis Labels -->
+            <text x="90" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">10 AM</text>
+            <text x="225" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">12 PM</text>
+            <text x="360" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">2 PM</text>
+            <text x="495" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">4 PM</text>
+            <text x="630" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">6 PM</text>
+            <text x="765" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">8 PM</text>
+            <text x="900" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5B4038">10 PM</text>
+
+            <!-- Predicted ETA Line (Sunset Orange) -->
+            <polyline fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="90,155 225,112 360,88 495,142 630,118 765,94 900,148"></polyline>
+
+            <!-- Actual ETA Line (Deep Charcoal) -->
+            <polyline fill="none" stroke="#1E1E24" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" points="90,162 225,105 360,96 495,136 630,126 765,88 900,154"></polyline>
+
+            <!-- Data Points -->
+            <circle cx="90" cy="155" r="5" fill="#FF5A1F"></circle>
+            <circle cx="225" cy="112" r="5" fill="#FF5A1F"></circle>
+            <circle cx="360" cy="88" r="5" fill="#FF5A1F"></circle>
+            <circle cx="495" cy="142" r="5" fill="#FF5A1F"></circle>
+            <circle cx="630" cy="118" r="5" fill="#FF5A1F"></circle>
+            <circle cx="765" cy="94" r="5" fill="#FF5A1F"></circle>
+            <circle cx="900" cy="148" r="5" fill="#FF5A1F"></circle>
+          </svg>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- MODAL: CSV Preview -->
+  <div id="info-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/60 p-gutter-md">
+    <div class="w-full max-w-2xl rounded-2xl bg-soft-cream p-gutter-lg shadow-2xl border border-light-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-charcoal">Export City Analytics CSV</h3>
+        <button id="close-info-modal" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-light-surface-container-low text-deep-charcoal hover:bg-light-surface-container flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="info-modal-body" class="flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const windows = {
+        live: { orders: '148', eta: '27.4 min', ontime: '92.4%', delay: '+4.6 min' },
+        lunch: { orders: '214', eta: '29.8 min', ontime: '90.1%', delay: '+6.2 min' },
+        day: { orders: '1,420', eta: '26.1 min', ontime: '93.8%', delay: '+3.9 min' }
+      };
+
+      document.querySelectorAll('.win-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = btn.getAttribute('data-window');
+          document.querySelectorAll('.win-btn').forEach(b => {
+            const active = b.getAttribute('data-window') === w;
+            b.className = 'win-btn px-3.5 py-2 rounded-md font-label text-label-md cursor-pointer ' +
+              (active ? 'bg-deep-charcoal text-soft-cream' : 'text-light-on-surface-variant hover:bg-soft-cream');
+          });
+          const data = windows[w] || windows.live;
+          document.getElementById('kpi-orders').textContent = data.orders;
+          document.getElementById('kpi-eta').textContent = data.eta;
+          document.getElementById('kpi-ontime').textContent = data.ontime;
+          document.getElementById('kpi-delay').textContent = data.delay;
+        });
+      });
+
+      const infoModal = document.getElementById('info-modal');
+      document.getElementById('close-info-modal').addEventListener('click', () => { infoModal.hidden = true; });
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const csvPreview = 'zone,avg_eta_min,traffic_status,mae_min\nOld Navapur,24,Low,2.1\nTech Park,29,Moderate,2.1\nStation Road,34,Heavy,2.1\nUniversity Area,23,Low,2.1';
+        document.getElementById('info-modal-body').innerHTML =
+          '<p class="text-body-md text-light-on-surface-variant">Navapur Live City Analytics snapshot:</p>' +
+          '<pre class="rounded-xl bg-deep-charcoal text-soft-cream p-gutter-md text-label-sm overflow-x-auto tabular-nums">' + csvPreview + '</pre>';
+        infoModal.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

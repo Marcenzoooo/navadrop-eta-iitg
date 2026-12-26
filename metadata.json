@@ -1,0 +1,6 @@
+{
+  "name": "NavaDrop — Hyper-Local Food Delivery ETA Intelligence",
+  "description": "Predict exact Navapur food delivery ETAs with live route simulation, city analytics, smart dispatch history, batch CSV scoring, AI model explainability, customer order tracking, and rider companion views.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

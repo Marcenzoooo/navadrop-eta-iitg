@@ -1,0 +1,849 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NavaDrop — Hyper-Local Food Delivery ETA Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5760f61381a0246b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunset-amber': '#FF9F43',
+        'sunset-coral': '#FF6B35',
+        'sunset-orange': '#FF5A1F',
+        'soft-cream': '#FFFDF9',
+        'emerald-green': '#10B981',
+        'emerald-deep': '#047857',
+        'emerald-tint': '#ECFDF5',
+        'amber-tint': '#FFF7ED',
+        'deep-charcoal': '#1E1E24',
+        'light-primary': '#AE3200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF5A1F',
+        'light-on-primary-container': '#3A0B00',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#064E3B',
+        'light-tertiary': '#006494',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFDF9',
+        'light-on-background': '#1E1E24',
+        'light-surface': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF5EB',
+        'light-surface-container': '#FFE9E3',
+        'light-surface-container-high': '#FFE2DA',
+        'light-on-surface': '#1E1E24',
+        'light-on-surface-variant': '#5B4038',
+        'light-outline': '#8F7067',
+        'light-outline-variant': '#E4BEB3',
+        'light-inverse-surface': '#1E1E24',
+        'light-inverse-on-surface': '#FFFDF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="range"] {
+      accent-color: #FF5A1F;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-sunset-amber to-sunset-coral text-light-on-surface font-body antialiased selection:bg-sunset-orange selection:text-soft-cream">
+
+  <div class="min-h-screen w-full px-gutter-md py-gutter-lg md:px-gutter-xl md:py-gutter-xl">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. TOP NAVBAR -->
+      <header class="sticky top-4 z-30 rounded-2xl bg-soft-cream px-gutter-lg py-gutter-md shadow-xl flex flex-wrap items-center justify-between gap-gutter-md border border-light-outline-variant">
+        <!-- Brand Logo -->
+        <a href="#hero-section" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange rounded-md">
+          <div class="w-10 h-10 rounded-xl bg-sunset-orange flex items-center justify-center text-light-on-primary shadow-md">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal tracking-tight">NavaDrop</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Navapur ETA AI</span>
+          </div>
+        </a>
+
+        <!-- Navigation Tabs -->
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded-xl border border-light-outline-variant">
+          <a href="#predictor-dashboard" class="px-2.5 py-1.5 rounded-md bg-soft-cream text-deep-charcoal shadow-sm font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Live Predictor</span>
+          </a>
+          <a href="../navadrop-live-map/LiveMapSimulation.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Live Map</span>
+          </a>
+          <a href="../navadrop-city-analytics/CityAnalytics.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">City Analytics</span>
+          </a>
+          <a href="../navadrop-order-history/SmartDispatchHistory.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Order History</span>
+          </a>
+          <a href="../navadrop-batch-export/BatchCSVPredictor.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Batch CSV</span>
+          </a>
+          <a href="../navadrop-ai-architecture/AIModelArchitecture.html" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-deep-charcoal hover:bg-soft-cream font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">How AI Works</span>
+          </a>
+        </nav>
+
+        <!-- Right Controls: Hackathon Badge, Profile Pill, Export CSV -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-amber-tint border border-light-outline-variant text-light-primary">
+            <span class="material-symbols-outlined text-label-lg text-sunset-orange" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">IITG AI Confluence 2026</span>
+          </span>
+
+          <button id="demo-profile-btn" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span id="demo-avatar-initial" class="w-6 h-6 rounded-full bg-emerald-green text-light-on-primary flex items-center justify-center font-label text-label-sm" aria-hidden="true">A</span>
+            <span id="demo-profile-label" data-design-text-token="label-md" class="font-label text-label-md">Demo Login (Abhilesh)</span>
+          </button>
+
+          <button id="export-csv-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded-md bg-deep-charcoal text-soft-cream hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. HERO SECTION -->
+      <section id="hero-section" class="rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy & CTA -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-emerald-tint border border-emerald-green text-emerald-deep">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Navapur Hyper-Local Telemetry</span>
+          </span>
+
+          <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-deep-charcoal text-balance">
+            Every minute, predicted.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Predict exact Navapur food delivery ETAs before dispatch by fusing kitchen prep curves, live signal bottlenecks, rider shortcut telemetry, and hyper-local weather buffers.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#predictor-dashboard" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary shadow-lg hover:bg-deep-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Predict Delivery Time</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <div class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <span class="material-symbols-outlined text-emerald-deep text-title-md" aria-hidden="true">two_wheeler</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">4 Active Navapur Riders</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Isometric Navapur City Route Map + Floating Pill Badges -->
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-2xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md shadow-inner overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5wlOoRD4RqpwA08P2DwzBHMSUxLhHJBUPWNOi8SeH9q14HVnJcPaPqxNL0Eg5JvSpMFpo5-D1eFD7NKVfGpyza0XV0s8ExqubBCLIzI_XS23rQE-rDUpl6z0J3cYv4OjMKvFD8R1LADLtFG6rRNY2rbPJ64AqiHUAi-fJP0XYsIjM3otoKk5yT3YQV5mO7biKrmneHfqEFJ8kytoQQsfkrGV3zwAp7SvFx_9acKRMe3TXx9e_okUdrDc" alt="3D isometric Navapur city route map showing restaurant pickup, Abhilesh on scooter, and delivery destination" class="w-full h-80 md:h-96 object-contain mx-auto rounded-xl" data-stitch-original-src="e9272281a2a49cb1===../../uploads/image-b7b637.png">
+          </div>
+
+          <!-- Floating Live Pill Badges -->
+          <div class="mt-gutter-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <span class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-3 py-2 rounded-full bg-soft-cream border border-light-outline-variant shadow-sm text-deep-charcoal">
+              <span class="material-symbols-outlined text-sunset-orange text-label-lg" aria-hidden="true">skillet</span>
+              <span id="hero-pill-prep" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Prep: 12 min</span>
+            </span>
+
+            <span class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-3 py-2 rounded-full bg-emerald-tint border border-emerald-green shadow-sm text-emerald-deep">
+              <span class="material-symbols-outlined text-emerald-deep text-label-lg" aria-hidden="true">traffic</span>
+              <span id="hero-pill-traffic" data-design-text-token="label-md" class="font-label text-label-md">Traffic: Low</span>
+            </span>
+
+            <span class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-3 py-2 rounded-full bg-deep-charcoal shadow-sm text-soft-cream">
+              <span class="material-symbols-outlined text-sunset-amber text-label-lg" aria-hidden="true">schedule</span>
+              <span id="hero-pill-eta" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">ETA: 26–31 min</span>
+            </span>
+
+            <span class="inline-flex items-center justify-center gap-gutter-xs px-2.5 sm:px-3 py-2 rounded-full bg-emerald-tint border border-emerald-green shadow-sm text-emerald-deep">
+              <span class="material-symbols-outlined text-emerald-deep text-label-lg" aria-hidden="true">verified</span>
+              <span id="hero-pill-conf" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">92% Confidence</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE PREDICTOR DASHBOARD -->
+      <section id="predictor-dashboard" class="rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal">Interactive ETA Predictor</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Adjust order, route, and weather parameters to inspect live bottleneck breakdowns across Navapur.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-sunset-orange text-label-lg" aria-hidden="true">two_wheeler</span>
+            <span id="active-rider-pill" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Active Rider: Abhilesh (29 km/h)</span>
+          </div>
+        </div>
+
+        <!-- 1-Click Pitch Scenario Presets -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pitch Presets:</span>
+          <button type="button" data-preset="dinner" class="preset-btn px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange hover:bg-amber-tint font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-sm">Friday Dinner Rush</span>
+          </button>
+          <button type="button" data-preset="monsoon" class="preset-btn px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange hover:bg-amber-tint font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-sm">Monsoon Rain + Station Rd</span>
+          </button>
+          <button type="button" data-preset="campus" class="preset-btn px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange hover:bg-amber-tint font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-sm">Campus Lunch Express</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Panel: Inputs -->
+          <div class="lg:col-span-6 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Restaurant Type & Time of Day -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Restaurant Type</span>
+                <select id="input-restaurant" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-deep-charcoal focus:border-sunset-orange focus:ring-2 focus:ring-sunset-orange">
+                  <option value="cafe" selected>Cafe &amp; Fast Food</option>
+                  <option value="biryani">Biryani &amp; Thali House</option>
+                  <option value="cloud">Cloud Kitchen</option>
+                  <option value="bakery">Artisan Bakery &amp; Bowls</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Time of Day</span>
+                <select id="input-time" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-deep-charcoal focus:border-sunset-orange focus:ring-2 focus:ring-sunset-orange">
+                  <option value="morning">Morning (8–11 AM)</option>
+                  <option value="lunch" selected>Lunch Rush (12–3 PM)</option>
+                  <option value="evening">Evening Snacks (5–8 PM)</option>
+                  <option value="night">Late Night (9–11 PM)</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Order Size (items) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="input-items" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Order Size (items)</label>
+                <span id="val-items" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">3 items</span>
+              </div>
+              <input id="input-items" type="range" min="1" max="12" value="3" class="w-full h-2 rounded-full bg-light-surface-container cursor-pointer">
+            </div>
+
+            <!-- Distance (km) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="input-distance" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Distance (km)</label>
+                <span id="val-distance" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">3.4 km</span>
+              </div>
+              <input id="input-distance" type="range" min="0.5" max="10" step="0.1" value="3.4" class="w-full h-2 rounded-full bg-light-surface-container cursor-pointer">
+            </div>
+
+            <!-- Traffic Level -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Traffic Level</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Traffic Level">
+                <button type="button" data-traffic="low" class="traffic-btn px-3 py-2.5 rounded-md bg-deep-charcoal text-soft-cream font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">Low</button>
+                <button type="button" data-traffic="moderate" class="traffic-btn px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">Moderate</button>
+                <button type="button" data-traffic="heavy" class="traffic-btn px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">Heavy</button>
+              </div>
+            </div>
+
+            <!-- Weather -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Weather</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Weather">
+                <button type="button" data-weather="clear" class="weather-btn px-3 py-2.5 rounded-md bg-deep-charcoal text-soft-cream font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">Clear</button>
+                <button type="button" data-weather="rain" class="weather-btn px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">Light Rain</button>
+                <button type="button" data-weather="monsoon" class="weather-btn px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">Monsoon</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Output -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <!-- Big Glowing Confidence Range ETA Card -->
+            <div class="rounded-2xl bg-deep-charcoal text-soft-cream p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-sunset-amber">Predicted Confidence Range ETA</span>
+                <span id="output-confidence-pill" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-emerald-tint text-emerald-deep">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">92% Confidence</span>
+                </span>
+              </div>
+
+              <div class="flex items-baseline gap-gutter-md">
+                <span id="output-eta-range" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-soft-cream tabular-nums">26–31 min</span>
+              </div>
+
+              <p id="output-eta-sub" data-design-text-token="body-md" class="font-body text-body-md text-light-outline-variant">
+                Route: Cafe &amp; Fast Food → Old Navapur • 3.4 km via Abhilesh
+              </p>
+            </div>
+
+            <!-- Dynamic Bottleneck Breakdown Bars -->
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">Bottleneck Breakdown</h3>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Kitchen Prep -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Kitchen Prep</span>
+                    <span id="bar-prep-val" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">12 min</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-prep-fill" class="h-full rounded-full bg-sunset-orange transition-all duration-surface-enter" style="width: 46%;"></div>
+                  </div>
+                </div>
+
+                <!-- Signal Traffic -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Signal Traffic</span>
+                    <span id="bar-traffic-val" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">8 min</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-traffic-fill" class="h-full rounded-full bg-sunset-amber transition-all duration-surface-enter" style="width: 31%;"></div>
+                  </div>
+                </div>
+
+                <!-- Handover -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Handover</span>
+                    <span id="bar-handover-val" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">4 min</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-handover-fill" class="h-full rounded-full bg-emerald-green transition-all duration-surface-enter" style="width: 15%;"></div>
+                  </div>
+                </div>
+
+                <!-- Weather Buffer -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Weather Buffer</span>
+                    <span id="bar-weather-val" data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal tabular-nums">2 min</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="bar-weather-fill" class="h-full rounded-full bg-deep-charcoal transition-all duration-surface-enter" style="width: 8%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live What-If Optimizer Tip -->
+            <div class="rounded-xl bg-emerald-tint border border-emerald-green p-gutter-md flex items-start gap-gutter-md">
+              <div class="w-9 h-9 rounded-lg bg-emerald-green text-soft-cream flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tips_and_updates</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-emerald-deep">What-If Optimizer</span>
+                <p id="optimizer-tip" data-design-text-token="body-md" class="font-body text-body-md text-deep-charcoal">
+                  Abhilesh’s Old Navapur alleyway shortcut shaves 4 min off Signal Traffic during Lunch Rush.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RIDER SQUAD SECTION -->
+      <section id="rider-squad" class="rounded-2xl bg-soft-cream p-gutter-lg md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-charcoal">Navapur Rider Squad</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Select a rider to recalculate live ETA using their hyper-local speed and zone expertise.
+            </p>
+          </div>
+        </div>
+
+        <div id="rider-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <!-- Rider cards rendered and interactive via JS, with initial SSR markup for immediate load -->
+        </div>
+      </section>
+
+      <!-- 5. VISUAL SHOWCASE CARDS -->
+      <section id="visual-showcase" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 1: Delivery Scooter Rider -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-soft-cream p-gutter-lg shadow-xl flex flex-col gap-gutter-md h-full">
+          <div class="rounded-xl bg-light-surface-container-low p-gutter-md flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuN_m4Dc3iXSw-X3PeFDGNMtwlNJW3Ui1GxN0og5xnoxmH8E3GQkLmZSvePEx0vQuQd2Aqx2bMFLOjmH4EDiUZf6-RxI2Rfd9y2z8QDF1Prm7U4vQwxUpJ1oBOTdmA1kfy_U4ACLZG93i2pJC17QGj0Go-hNnUGd2YZs2ndcNENIIKe52EoqAa1puN7hDyyX8vCfuXHWL-ATEpOL2TGSdI3kSJw9BPOVyxIsAowcjjVRI715gyeaGRhw" alt="3D illustration of a smiling Navapur delivery scooter rider in an orange helmet" class="w-full h-56 object-contain" data-stitch-original-src="3adb2f9804d2022b===../../uploads/image-fba013.png">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">Hyper-Local Rider Telemetry</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Models individual scooter cruising speeds and alleyway shortcut familiarity across Old Navapur.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Cafe & Fast Food Storefront -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-soft-cream p-gutter-lg shadow-xl flex flex-col gap-gutter-md h-full">
+          <div class="rounded-xl bg-light-surface-container-low p-gutter-md flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDge6Q4a9sdLL7x7OExXYxmzige7NBKmhONEbSBi1XmkENYY1_96NylqQIjYWwAPLm6qlih4sXpSDbb9KtFZeVvs2VpoBI2jozIR_SsWqcrcQ1yWuWnvBooCKAUvKKDecpGmV0JvybkJjrwAKYzGK8qn7C5kIgFABED1wUCxRbuFsUBRgqdEiMkHu6-oMWbuKBSUFlwb19Eakd9G9JUKFTdkC0pG3uUeHLrgicLCzz-WX9bJ_NuC3aK6A" alt="3D isometric Cafe and Fast Food storefront with orange awning and parked delivery scooter" class="w-full h-56 object-contain" data-stitch-original-src="0dbf78514507b944===../../uploads/image-e33b7a.png">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">Kitchen Prep Modeling</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Accounts for restaurant category, concurrent rush-hour queues, and item batching delays.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Gourmet Burger & Takeout Bag -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-soft-cream p-gutter-lg shadow-xl flex flex-col gap-gutter-md h-full">
+          <div class="rounded-xl bg-light-surface-container-low p-gutter-md flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0WL4Bb8ZDF6qDRewwu_BxYROm8k6WDWAz_nv5w9pEKIG_zJOg_c7oSJVeNJ1uP8DCQ0vuWqlqDaFhS1MOhJVTxLUtfEhvESBYYhx-Nzg6DGpXdJ3f-uJ7ohI1M_yPUI33LWGapqccskoptnaa_vrmRO__7zgHUu9LSC87ddVEg10OHTnozhaSPTq1G_TGnlc_sz-foDoeU6T23JLcwt8yzxHJdiakA0D7nn2VIRomRWiFtgPi2UkVU2Q" alt="3D illustration of a gourmet burger, crinkle fries, and sealed brown takeout bag" class="w-full h-56 object-contain" data-stitch-original-src="701e886893980e59===../../uploads/image-b44e4c.png">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-charcoal">Handover &amp; Packaging Buffer</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Captures order-size sealing time and doorstep drop-off latency for tight confidence bounds.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- MODAL: Add Friend as Rider -->
+  <div id="add-rider-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/60 p-gutter-md">
+    <div class="w-full max-w-md rounded-2xl bg-soft-cream p-gutter-lg shadow-2xl border border-light-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-charcoal">Add Friend as Rider</h3>
+        <button id="close-rider-modal" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-light-surface-container-low text-deep-charcoal hover:bg-light-surface-container flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="add-rider-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Friend’s Name</span>
+          <input id="new-rider-name" type="text" required placeholder="e.g., Siddharth" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-deep-charcoal focus:border-sunset-orange focus:ring-2 focus:ring-sunset-orange">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Specialty &amp; Zone</span>
+          <input id="new-rider-zone" type="text" required placeholder="e.g., Market Lane Express" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-deep-charcoal focus:border-sunset-orange focus:ring-2 focus:ring-sunset-orange">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">Average Speed (km/h)</span>
+          <input id="new-rider-speed" type="number" min="15" max="45" value="28" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-deep-charcoal tabular-nums focus:border-sunset-orange focus:ring-2 focus:ring-sunset-orange">
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-rider-modal" type="button" class="px-4 py-2 rounded-md bg-light-surface-container-low text-deep-charcoal font-label text-label-md hover:bg-light-surface-container cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-deep-charcoal cursor-pointer">Add to Squad</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Order History / How AI Works / CSV Preview -->
+  <div id="info-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/60 p-gutter-md">
+    <div class="w-full max-w-2xl rounded-2xl bg-soft-cream p-gutter-lg shadow-2xl border border-light-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h3 id="info-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-charcoal">Order History</h3>
+        <button id="close-info-modal" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-light-surface-container-low text-deep-charcoal hover:bg-light-surface-container flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="info-modal-body" class="flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        restaurant: 'cafe',
+        time: 'lunch',
+        items: 3,
+        distance: 3.4,
+        traffic: 'low',
+        weather: 'clear',
+        activeRiderId: 'abhilesh',
+        riders: [
+          { id: 'abhilesh', name: 'Abhilesh', role: 'Shortcut Pro • Old Navapur', speed: 29, onTime: 96, initials: 'AB', badgeBg: 'bg-light-primary' },
+          { id: 'rohan', name: 'Rohan', role: 'Highway Cruiser • Station Rd', speed: 26, onTime: 91, initials: 'RK', badgeBg: 'bg-deep-charcoal' },
+          { id: 'priya', name: 'Priya', role: 'EV Sprint • Campus Zone', speed: 24, onTime: 94, initials: 'PS', badgeBg: 'bg-emerald-deep' },
+          { id: 'kabir', name: 'Kabir', role: 'Night Owl • Ring Road', speed: 27, onTime: 89, initials: 'KM', badgeBg: 'bg-light-primary' }
+        ]
+      };
+
+      const restaurantBase = {
+        cafe: { label: 'Cafe & Fast Food', prep: 9 },
+        biryani: { label: 'Biryani & Thali House', prep: 13 },
+        cloud: { label: 'Cloud Kitchen', prep: 11 },
+        bakery: { label: 'Artisan Bakery & Bowls', prep: 8 }
+      };
+
+      const trafficMult = { low: 1.0, moderate: 1.45, heavy: 1.95 };
+      const trafficLabel = { low: 'Low', moderate: 'Moderate', heavy: 'Heavy' };
+      const weatherAdd = { clear: 0, rain: 4, monsoon: 9 };
+      const timeAdd = { morning: 0, lunch: 3, evening: 2, night: 1 };
+
+      function computePrediction() {
+        const rider = state.riders.find(r => r.id === state.activeRiderId) || state.riders[0];
+        const rest = restaurantBase[state.restaurant] || restaurantBase.cafe;
+
+        const prepMin = Math.round(rest.prep + Math.max(0, state.items - 1) * 1.1 + (timeAdd[state.time] || 0));
+        const travelRaw = (state.distance / rider.speed) * 60;
+        const signalTrafficMin = Math.max(3, Math.round(travelRaw * (trafficMult[state.traffic] || 1) + (state.traffic === 'low' ? 1 : 3)));
+        const handoverMin = Math.max(2, Math.round(2.5 + state.items * 0.45));
+        const weatherMin = weatherAdd[state.weather] || 0;
+
+        const totalMin = prepMin + signalTrafficMin + handoverMin + weatherMin;
+        const spread = state.traffic === 'heavy' || state.weather === 'monsoon' ? 7 : 5;
+        const minEta = totalMin;
+        const maxEta = totalMin + spread;
+        const confidence = Math.max(76, Math.min(97, Math.round(95 - (state.traffic === 'heavy' ? 8 : state.traffic === 'moderate' ? 3 : 0) - (state.weather === 'monsoon' ? 6 : state.weather === 'rain' ? 2 : 0))));
+
+        return { rider, rest, prepMin, signalTrafficMin, handoverMin, weatherMin, totalMin, minEta, maxEta, confidence };
+      }
+
+      function renderPrediction() {
+        const p = computePrediction();
+        document.getElementById('val-items').textContent = state.items + (state.items === 1 ? ' item' : ' items');
+        document.getElementById('val-distance').textContent = state.distance.toFixed(1) + ' km';
+        document.getElementById('active-rider-pill').textContent = 'Active Rider: ' + p.rider.name + ' (' + p.rider.speed + ' km/h)';
+
+        const etaText = p.minEta + '–' + p.maxEta + ' min';
+        document.getElementById('output-eta-range').textContent = etaText;
+        document.getElementById('output-eta-sub').textContent = 'Route: ' + p.rest.label + ' → Old Navapur • ' + state.distance.toFixed(1) + ' km via ' + p.rider.name;
+        document.getElementById('output-confidence-pill').innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span><span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">' + p.confidence + '% Confidence</span>';
+
+        // Hero floating pills
+        document.getElementById('hero-pill-prep').textContent = 'Prep: ' + p.prepMin + ' min';
+        document.getElementById('hero-pill-traffic').textContent = 'Traffic: ' + trafficLabel[state.traffic];
+        document.getElementById('hero-pill-eta').textContent = 'ETA: ' + etaText;
+        document.getElementById('hero-pill-conf').textContent = p.confidence + '% Confidence';
+
+        // Bottleneck bars
+        const sum = Math.max(1, p.prepMin + p.signalTrafficMin + p.handoverMin + p.weatherMin);
+        document.getElementById('bar-prep-val').textContent = p.prepMin + ' min';
+        document.getElementById('bar-prep-fill').style.width = Math.round((p.prepMin / sum) * 100) + '%';
+
+        document.getElementById('bar-traffic-val').textContent = p.signalTrafficMin + ' min';
+        document.getElementById('bar-traffic-fill').style.width = Math.round((p.signalTrafficMin / sum) * 100) + '%';
+
+        document.getElementById('bar-handover-val').textContent = p.handoverMin + ' min';
+        document.getElementById('bar-handover-fill').style.width = Math.round((p.handoverMin / sum) * 100) + '%';
+
+        document.getElementById('bar-weather-val').textContent = p.weatherMin + ' min';
+        document.getElementById('bar-weather-fill').style.width = Math.max(4, Math.round((p.weatherMin / sum) * 100)) + '%';
+
+        // What-if Optimizer tip
+        const tipEl = document.getElementById('optimizer-tip');
+        if (state.rider.id !== 'abhilesh') {
+          tipEl.textContent = 'Switching to Abhilesh (Old Navapur Shortcut Pro) shaves ~3–4 min off Signal Traffic on this route.';
+        } else if (state.traffic === 'heavy') {
+          tipEl.textContent = 'Heavy signal congestion detected: dispatching 5 min early before kitchen batching saves up to 6 min.';
+        } else if (state.weather === 'monsoon') {
+          tipEl.textContent = 'Monsoon buffer active (+9 min): waterproof handover & covered Station Rd route recommended.';
+        } else {
+          tipEl.textContent = 'Abhilesh’s Old Navapur alleyway shortcut keeps Signal Traffic at ' + p.signalTrafficMin + ' min with ' + p.confidence + '% arrival confidence.';
+        }
+      }
+
+      function renderRiders() {
+        const grid = document.getElementById('rider-cards-grid');
+        grid.innerHTML = '';
+
+        state.riders.forEach(rider => {
+          const isActive = rider.id === state.activeRiderId;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'text-left rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer h-full ' +
+            (isActive
+              ? 'bg-deep-charcoal text-soft-cream shadow-lg ring-2 ring-sunset-orange'
+              : 'bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container');
+
+          card.innerHTML =
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<div class="w-11 h-11 rounded-full ' + rider.badgeBg + ' text-soft-cream flex items-center justify-center font-headline text-title-md shrink-0">' + rider.initials + '</div>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span data-design-text-token="title-md" class="font-headline text-title-md truncate">' + rider.name + '</span>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm ' + (isActive ? 'text-sunset-amber' : 'text-light-on-surface-variant') + '">' + rider.role + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-gutter-sm border-t ' + (isActive ? 'border-light-on-surface-variant' : 'border-light-outline-variant') + '">' +
+              '<span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">' + rider.speed + ' km/h</span>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full ' + (isActive ? 'bg-emerald-green text-deep-charcoal' : 'bg-emerald-tint text-emerald-deep') + '">' + (isActive ? 'Selected' : rider.onTime + '% On-Time') + '</span>' +
+            '</div>';
+
+          card.addEventListener('click', () => {
+            state.activeRiderId = rider.id;
+            renderRiders();
+            renderPrediction();
+          });
+          grid.appendChild(card);
+        });
+
+        // Inline "+ Add Friend as Rider" card
+        const addCard = document.createElement('button');
+        addCard.type = 'button';
+        addCard.setAttribute('data-component-id', 'card-interactive-2');
+        addCard.setAttribute('data-component-type', 'card');
+        addCard.setAttribute('data-component-variant', 'interactive');
+        addCard.className = 'rounded-xl bg-soft-cream border-2 border-dashed border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center hover:border-sunset-orange hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer h-full min-h-[120px]';
+        addCard.innerHTML =
+          '<span class="material-symbols-outlined text-headline-md text-sunset-orange" aria-hidden="true">person_add</span>' +
+          '<span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">+ Add Friend as Rider</span>' +
+          '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Simulate custom speed</span>';
+
+        addCard.addEventListener('click', () => {
+          document.getElementById('add-rider-modal').hidden = false;
+        });
+        grid.appendChild(addCard);
+      }
+
+      // Wire inputs
+      document.getElementById('input-restaurant').addEventListener('change', e => { state.restaurant = e.target.value; renderPrediction(); });
+      document.getElementById('input-time').addEventListener('change', e => { state.time = e.target.value; renderPrediction(); });
+      document.getElementById('input-items').addEventListener('input', e => { state.items = parseInt(e.target.value, 10); renderPrediction(); });
+      document.getElementById('input-distance').addEventListener('input', e => { state.distance = parseFloat(e.target.value); renderPrediction(); });
+
+      document.querySelectorAll('.traffic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.traffic = btn.getAttribute('data-traffic');
+          document.querySelectorAll('.traffic-btn').forEach(b => {
+            const active = b.getAttribute('data-traffic') === state.traffic;
+            b.className = 'traffic-btn px-3 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer ' +
+              (active ? 'bg-deep-charcoal text-soft-cream' : 'bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container');
+          });
+          renderPrediction();
+        });
+      });
+
+      document.querySelectorAll('.weather-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.weather = btn.getAttribute('data-weather');
+          document.querySelectorAll('.weather-btn').forEach(b => {
+            const active = b.getAttribute('data-weather') === state.weather;
+            b.className = 'weather-btn px-3 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer ' +
+              (active ? 'bg-deep-charcoal text-soft-cream' : 'bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container');
+          });
+          renderPrediction();
+        });
+      });
+
+      function syncControlUI() {
+        document.getElementById('input-restaurant').value = state.restaurant;
+        document.getElementById('input-time').value = state.time;
+        document.getElementById('input-items').value = state.items;
+        document.getElementById('input-distance').value = state.distance;
+        document.querySelectorAll('.traffic-btn').forEach(b => {
+          const active = b.getAttribute('data-traffic') === state.traffic;
+          b.className = 'traffic-btn px-3 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer ' +
+            (active ? 'bg-deep-charcoal text-soft-cream' : 'bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container');
+        });
+        document.querySelectorAll('.weather-btn').forEach(b => {
+          const active = b.getAttribute('data-weather') === state.weather;
+          b.className = 'weather-btn px-3 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer ' +
+            (active ? 'bg-deep-charcoal text-soft-cream' : 'bg-light-surface-container-lowest border border-light-outline-variant text-deep-charcoal hover:bg-light-surface-container');
+        });
+      }
+
+      const presets = {
+        dinner: { restaurant: 'biryani', time: 'evening', items: 6, distance: 4.8, traffic: 'heavy', weather: 'clear' },
+        monsoon: { restaurant: 'cloud', time: 'lunch', items: 4, distance: 5.5, traffic: 'moderate', weather: 'monsoon' },
+        campus: { restaurant: 'cafe', time: 'lunch', items: 2, distance: 2.1, traffic: 'low', weather: 'clear' }
+      };
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          const p = presets[key];
+          if (!p) return;
+          Object.assign(state, p);
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            const active = b.getAttribute('data-preset') === key;
+            b.className = 'preset-btn px-3 py-1.5 rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer ' +
+              (active ? 'bg-deep-charcoal text-soft-cream' : 'bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange hover:bg-amber-tint');
+          });
+          syncControlUI();
+          renderPrediction();
+        });
+      });
+
+      document.getElementById('demo-profile-btn').addEventListener('click', () => {
+        const idx = state.riders.findIndex(r => r.id === state.activeRiderId);
+        const nextRider = state.riders[(idx + 1) % state.riders.length];
+        state.activeRiderId = nextRider.id;
+        document.getElementById('demo-avatar-initial').textContent = nextRider.name.charAt(0).toUpperCase();
+        document.getElementById('demo-profile-label').textContent = 'Demo Login (' + nextRider.name + ')';
+        renderRiders();
+        renderPrediction();
+      });
+
+      // Add Rider modal
+      document.getElementById('close-rider-modal').addEventListener('click', () => { document.getElementById('add-rider-modal').hidden = true; });
+      document.getElementById('cancel-rider-modal').addEventListener('click', () => { document.getElementById('add-rider-modal').hidden = true; });
+      document.getElementById('add-rider-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-rider-name').value.trim();
+        const zone = document.getElementById('new-rider-zone').value.trim();
+        const speed = parseInt(document.getElementById('new-rider-speed').value, 10) || 26;
+        if (!name) return;
+        const id = 'friend-' + Date.now();
+        const initials = name.slice(0, 2).toUpperCase();
+        state.riders.push({ id, name, role: zone, speed, onTime: 93, initials, badgeBg: 'bg-light-primary' });
+        state.activeRiderId = id;
+        document.getElementById('add-rider-modal').hidden = true;
+        e.target.reset();
+        renderRiders();
+        renderPrediction();
+      });
+
+      // Info modal (Order History, How AI Works, CSV Export Preview)
+      const infoModal = document.getElementById('info-modal');
+      const infoTitle = document.getElementById('info-modal-title');
+      const infoBody = document.getElementById('info-modal-body');
+      document.getElementById('close-info-modal').addEventListener('click', () => { infoModal.hidden = true; });
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-nav-tab');
+          if (tab === 'predictor') {
+            document.getElementById('predictor-dashboard').scrollIntoView({ behavior: 'smooth' });
+          } else if (tab === 'squad') {
+            document.getElementById('rider-squad').scrollIntoView({ behavior: 'smooth' });
+          } else if (tab === 'history') {
+            infoTitle.textContent = 'Navapur Order History';
+            infoBody.innerHTML =
+              '<div class="rounded-xl border border-light-outline-variant overflow-hidden">' +
+                '<table class="w-full text-left border-collapse">' +
+                  '<thead class="bg-light-surface-container-low"><tr>' +
+                    '<th class="p-3 font-label text-label-md text-deep-charcoal">Order</th>' +
+                    '<th class="p-3 font-label text-label-md text-deep-charcoal">Rider</th>' +
+                    '<th class="p-3 font-label text-label-md text-deep-charcoal">Predicted</th>' +
+                    '<th class="p-3 font-label text-label-md text-deep-charcoal">Actual</th>' +
+                  '</tr></thead>' +
+                  '<tbody class="divide-y divide-light-outline-variant">' +
+                    '<tr><td class="p-3 text-body-md">#NV-2041 • Cafe &amp; Fast Food</td><td class="p-3 text-body-md">Abhilesh</td><td class="p-3 text-body-md tabular-nums">26–31 min</td><td class="p-3 text-label-md text-emerald-deep tabular-nums">27 min</td></tr>' +
+                    '<tr><td class="p-3 text-body-md">#NV-2039 • Biryani House</td><td class="p-3 text-body-md">Priya</td><td class="p-3 text-body-md tabular-nums">31–36 min</td><td class="p-3 text-label-md text-emerald-deep tabular-nums">33 min</td></tr>' +
+                    '<tr><td class="p-3 text-body-md">#NV-2034 • Cloud Kitchen</td><td class="p-3 text-body-md">Rohan</td><td class="p-3 text-body-md tabular-nums">22–27 min</td><td class="p-3 text-label-md text-emerald-deep tabular-nums">24 min</td></tr>' +
+                  '</tbody>' +
+                '</table>' +
+              '</div>';
+            infoModal.hidden = false;
+          } else if (tab === 'ai-works') {
+            infoTitle.textContent = 'How NavaDrop AI Works';
+            infoBody.innerHTML =
+              '<p class="text-body-md text-light-on-surface-variant">Built for IIT Guwahati AI Confluence 2026, NavaDrop combines four live feature streams into a calibrated quantile regression interval:</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">' +
+                '<div class="rounded-xl bg-light-surface-container-low p-gutter-md border border-light-outline-variant"><h4 class="font-headline text-title-md text-deep-charcoal">1. Kitchen Prep Curve</h4><p class="text-body-md text-light-on-surface-variant">Estimates batching time by restaurant category and item count.</p></div>' +
+                '<div class="rounded-xl bg-light-surface-container-low p-gutter-md border border-light-outline-variant"><h4 class="font-headline text-title-md text-deep-charcoal">2. Signal Graph</h4><p class="text-body-md text-light-on-surface-variant">Weights Navapur intersection delays by live traffic tier.</p></div>' +
+                '<div class="rounded-xl bg-light-surface-container-low p-gutter-md border border-light-outline-variant"><h4 class="font-headline text-title-md text-deep-charcoal">3. Rider Telemetry</h4><p class="text-body-md text-light-on-surface-variant">Uses rider-specific cruising speed and alleyway familiarity.</p></div>' +
+                '<div class="rounded-xl bg-light-surface-container-low p-gutter-md border border-light-outline-variant"><h4 class="font-headline text-title-md text-deep-charcoal">4. Weather Buffer</h4><p class="text-body-md text-light-on-surface-variant">Applies calibrated safety margins during rain and monsoon.</p></div>' +
+              '</div>';
+            infoModal.hidden = false;
+          }
+        });
+      });
+
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const p = computePrediction();
+        const csvPreview = 'order_zone,restaurant_type,items,distance_km,traffic,weather,rider,eta_range,confidence\nOld Navapur,' +
+          p.rest.label + ',' + state.items + ',' + state.distance.toFixed(1) + ',' + state.traffic + ',' + state.weather + ',' +
+          p.rider.name + ',' + p.minEta + '-' + p.maxEta + ' min,' + p.confidence + '%';
+        infoTitle.textContent = 'Export CSV Snapshot';
+        infoBody.innerHTML =
+          '<p class="text-body-md text-light-on-surface-variant">Current Navapur ETA prediction formatted for IITG AI Confluence 2026 evaluation:</p>' +
+          '<pre class="rounded-xl bg-deep-charcoal text-soft-cream p-gutter-md text-label-sm overflow-x-auto tabular-nums">' + csvPreview + '</pre>';
+        infoModal.hidden = false;
+      });
+
+      renderRiders();
+      renderPrediction();
+    })();
+  </script>
+
+
+</body></html>

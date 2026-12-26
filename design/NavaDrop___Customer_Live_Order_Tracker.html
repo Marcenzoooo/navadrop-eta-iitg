@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NavaDrop — Customer Live Order Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5760f61381a0246b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunset-amber': '#FF9F43',
+        'sunset-coral': '#FF6B35',
+        'sunset-orange': '#FF5A1F',
+        'soft-cream': '#FFFDF9',
+        'emerald-green': '#10B981',
+        'emerald-deep': '#047857',
+        'emerald-tint': '#ECFDF5',
+        'amber-tint': '#FFF7ED',
+        'deep-charcoal': '#1E1E24',
+        'light-primary': '#AE3200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF5A1F',
+        'light-on-primary-container': '#3A0B00',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#064E3B',
+        'light-tertiary': '#006494',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFDF9',
+        'light-on-background': '#1E1E24',
+        'light-surface': '#FFFDF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF5EB',
+        'light-surface-container': '#FFE9E3',
+        'light-surface-container-high': '#FFE2DA',
+        'light-on-surface': '#1E1E24',
+        'light-on-surface-variant': '#5B4038',
+        'light-outline': '#8F7067',
+        'light-outline-variant': '#E4BEB3',
+        'light-inverse-surface': '#1E1E24',
+        'light-inverse-on-surface': '#FFFDF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-sunset-amber to-sunset-coral text-light-on-surface font-body antialiased selection:bg-sunset-orange selection:text-soft-cream">
+
+  <div class="min-h-screen w-full px-gutter-md py-gutter-md">
+    <div class="max-w-md mx-auto flex flex-col gap-gutter-md">
+
+      <!-- 1. MOBILE HEADER -->
+      <header class="rounded-2xl bg-soft-cream px-gutter-md py-gutter-sm shadow-xl flex items-center justify-between gap-gutter-sm border border-light-outline-variant">
+        <a href="../navadrop-dashboard/NavaDropApp.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange rounded-md">
+          <div class="w-9 h-9 rounded-xl bg-sunset-orange flex items-center justify-center text-light-on-primary shadow-md shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal leading-tight">NavaDrop</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Live Order #NV-2041</span>
+          </div>
+        </a>
+
+        <a href="../navadrop-live-map/LiveMapSimulation.html" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg text-sunset-orange" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Map</span>
+        </a>
+      </header>
+
+      <!-- 2. DARK CHARCOAL CONFIDENCE RANGE ETA CARD -->
+      <section class="rounded-2xl bg-deep-charcoal text-soft-cream p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-emerald-tint text-emerald-deep">
+            <span class="w-2 h-2 rounded-full bg-emerald-green" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">92% Confidence</span>
+          </span>
+          <span id="eta-live-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-sunset-amber tabular-nums">14 min away</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline-variant">Predicted Window (P10–P90)</span>
+            <h1 id="customer-eta-range" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-soft-cream tabular-nums">26–31 min</h1>
+          </div>
+          <div class="text-right flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline-variant">Shortcut Saved</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-emerald-green tabular-nums">-4 min</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-light-on-surface/40 border border-light-outline-variant/20 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-sunset-amber shrink-0" aria-hidden="true">two_wheeler</span>
+          <p id="eta-status-copy" data-design-text-token="body-md" class="font-body text-body-md text-soft-cream">
+            Abhilesh is 4 min away via Old Navapur Alleyway
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. VISUAL ORDER PROGRESS CARD -->
+      <section class="rounded-2xl bg-soft-cream p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-charcoal">Order Progress</h2>
+          <span id="progress-step-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-amber-tint text-light-primary tabular-nums">Step 3 of 4</span>
+        </div>
+
+        <ul id="order-progress-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated by JS -->
+        </ul>
+
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button id="simulate-update-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-4 py-3 rounded-md bg-light-primary text-light-on-primary shadow-md hover:bg-deep-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-charcoal transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">update</span>
+            <span id="simulate-btn-label" data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Next Update</span>
+          </button>
+
+          <button id="ping-rider-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal hover:border-sunset-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-orange transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-sunset-orange" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Ping Rider</span>
+          </button>
+        </div>
+
+        <p id="ping-feedback" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-deep bg-emerald-tint border border-emerald-green rounded-md px-3 py-2">
+          Ping sent to Abhilesh — &#34;At the gate in 4 mins!&#34;
+        </p>
+      </section>
+
+      <!-- 4. ASSIGNED RIDER & ORDER SUMMARY CARD -->
+      <section class="rounded-2xl bg-soft-cream p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md shrink-0 shadow-sm">
+              AB
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">Abhilesh</span>
+                <span class="material-symbols-outlined text-label-lg text-emerald-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.9★ • Old Navapur Shortcut Pro</span>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-deep-charcoal">MH-39 Scooter</span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5wlOoRD4RqpwA08P2DwzBHMSUxLhHJBUPWNOi8SeH9q14HVnJcPaPqxNL0Eg5JvSpMFpo5-D1eFD7NKVfGpyza0XV0s8ExqubBCLIzI_XS23rQE-rDUpl6z0J3cYv4OjMKvFD8R1LADLtFG6rRNY2rbPJ64AqiHUAi-fJP0XYsIjM3otoKk5yT3YQV5mO7biKrmneHfqEFJ8kytoQQsfkrGV3zwAp7SvFx_9acKRMe3TXx9e_okUdrDc" alt="3D isometric preview of Abhilesh&#39;s route in Navapur" class="w-full h-36 object-cover" data-stitch-original-src="e9272281a2a49cb1===../../uploads/image-b7b637.png">
+          <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-soft-cream/95 text-deep-charcoal shadow-sm">Synced with Live Corridor</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-deep-charcoal/90 text-soft-cream tabular-nums">1.9 km</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal">Cafe &amp; Fast Food • 3 items</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Classic Burger, Peri-Peri Fries, Cold Coffee</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-charcoal tabular-nums shrink-0">₹420</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var stages = [
+        { title: 'Order Confirmed', sub: '19:12 • Accepted by Cafe & Fast Food' },
+        { title: 'Kitchen Prep (12m)', sub: 'Freshly packed & sealed at 19:24' },
+        { title: 'Out for Delivery (Shortcut)', sub: 'Alleyway bypass active (-4 min saved)' },
+        { title: 'Arriving Soon', sub: 'Approaching 14B Old Navapur Lane' }
+      ];
+
+      var currentStep = 2; // 0-indexed -> Step 3 of 4 active
+
+      var listEl = document.getElementById('order-progress-list');
+      var badgeEl = document.getElementById('progress-step-badge');
+      var etaRangeEl = document.getElementById('customer-eta-range');
+      var etaPillEl = document.getElementById('eta-live-pill');
+      var etaCopyEl = document.getElementById('eta-status-copy');
+      var simBtn = document.getElementById('simulate-update-btn');
+      var simLabel = document.getElementById('simulate-btn-label');
+      var pingBtn = document.getElementById('ping-rider-btn');
+      var pingFeedback = document.getElementById('ping-feedback');
+
+      function renderSteps() {
+        listEl.innerHTML = '';
+        stages.forEach(function (stage, idx) {
+          var isDone = idx < currentStep;
+          var isActive = idx === currentStep;
+          var li = document.createElement('li');
+          li.className = 'flex items-start gap-gutter-md rounded-xl p-gutter-sm border ' +
+            (isActive
+              ? 'bg-amber-tint border-sunset-orange'
+              : isDone
+                ? 'bg-emerald-tint/60 border-emerald-green/40'
+                : 'bg-light-surface-container-low border-light-outline-variant');
+
+          var iconWrap = document.createElement('div');
+          iconWrap.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 ' +
+            (isDone
+              ? 'bg-emerald-green text-light-on-primary'
+              : isActive
+                ? 'bg-sunset-orange text-light-on-primary'
+                : 'bg-light-outline-variant/50 text-light-on-surface-variant');
+          iconWrap.innerHTML = '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">' +
+            (isDone ? 'check' : isActive ? 'two_wheeler' : 'schedule') + '</span>';
+
+          var textWrap = document.createElement('div');
+          textWrap.className = 'flex flex-col';
+          textWrap.innerHTML =
+            '<span data-design-text-token="label-md" class="font-label text-label-md text-deep-charcoal">' + stage.title + '</span>' +
+            '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">' + stage.sub + '</span>';
+
+          li.appendChild(iconWrap);
+          li.appendChild(textWrap);
+          listEl.appendChild(li);
+        });
+
+        badgeEl.textContent = 'Step ' + (currentStep + 1) + ' of 4';
+
+        if (currentStep === 2) {
+          etaRangeEl.textContent = '26–31 min';
+          etaPillEl.textContent = '14 min away';
+          etaCopyEl.textContent = 'Abhilesh is 4 min away via Old Navapur Alleyway';
+          simLabel.textContent = 'Simulate Next Update';
+        } else if (currentStep === 3) {
+          etaRangeEl.textContent = '1–3 min';
+          etaPillEl.textContent = 'Arriving now';
+          etaCopyEl.textContent = 'Abhilesh just turned onto 14B Old Navapur Lane';
+          simLabel.textContent = 'Reset Demo Tracker';
+        } else {
+          etaRangeEl.textContent = '28–33 min';
+          etaPillEl.textContent = 'In progress';
+          etaCopyEl.textContent = 'Abhilesh is heading to Cafe & Fast Food';
+          simLabel.textContent = 'Simulate Next Update';
+        }
+      }
+
+      simBtn.addEventListener('click', function () {
+        if (currentStep < 3) {
+          currentStep += 1;
+        } else {
+          currentStep = 2;
+        }
+        renderSteps();
+      });
+
+      pingBtn.addEventListener('click', function () {
+        pingFeedback.hidden = false;
+      });
+
+      renderSteps();
+    })();
+  </script>
+
+
+</body></html>
